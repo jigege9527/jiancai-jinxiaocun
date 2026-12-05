@@ -1,0 +1,2 @@
+import {DatabaseSync} from 'node:sqlite';
+for(const file of ['data/trial.sqlite','data/accounts/xcsm/trial.sqlite']){const db=new DatabaseSync(file,{readOnly:true});console.log(JSON.stringify({file,categories:db.prepare("SELECT body FROM records WHERE bucket IN ('categories','party_categories')").all().map(r=>JSON.parse(r.body)),settings:db.prepare("SELECT body FROM records WHERE bucket='settings'").all().map(r=>JSON.parse(r.body)).map(({id,stocks,movements,...r})=>({id,...(id==='ledger'?{stocks:stocks?.length,movements:movements?.length}:{})}))}));db.close();}

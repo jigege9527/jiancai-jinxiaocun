@@ -1,0 +1,2 @@
+import {DatabaseSync} from 'node:sqlite';
+for(const file of ['data/trial.sqlite','data/accounts/xcsm/trial.sqlite']){const db=new DatabaseSync(file,{readOnly:true});for(const row of db.prepare('SELECT body FROM finance').all()){const d=JSON.parse(row.body);if(/草海|运粮河/.test(row.body))console.log(JSON.stringify({file,...d}));}const buckets={};for(const r of db.prepare('SELECT bucket FROM records').all())buckets[r.bucket]=(buckets[r.bucket]||0)+1;console.log(JSON.stringify({file,buckets}));db.close();}

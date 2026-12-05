@@ -1,0 +1,1 @@
+import{DatabaseSync}from'node:sqlite';const d=new DatabaseSync('data/trial.sqlite',{readOnly:true});console.log(d.prepare('SELECT body FROM catalog').all().map(r=>JSON.parse(r.body)).find(r=>/草海|运粮河/.test(JSON.stringify(r))));d.close();

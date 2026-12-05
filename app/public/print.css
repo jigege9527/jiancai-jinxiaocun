@@ -1,0 +1,37 @@
+:root{font-family:"Microsoft YaHei",sans-serif;color:#152337;background:#eef1f5}*{box-sizing:border-box}body{margin:0}.toolbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #d7dee7;padding:12px 20px;display:flex;gap:12px;align-items:end;flex-wrap:wrap;box-shadow:0 2px 8px #0001}.toolbar label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#536477}.toolbar label.check{flex-direction:row;align-items:center;min-height:33px}.toolbar input[type=number]{width:75px}.toolbar input,.toolbar select,.toolbar button{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:4px;background:#fff}.toolbar button{cursor:pointer}.toolbar .primary{background:#087f8c;color:#fff;border-color:#087f8c}.help{padding:8px 22px;color:#536477;font-size:12px}.preview{overflow:auto;padding:12px 20px 45px}.sheet{background:white;color:#111;margin:0 auto;padding:10mm;min-height:170mm;box-shadow:0 2px 12px #0002;font-size:10pt;overflow-wrap:anywhere}.sheet h1{text-align:center;font-size:18pt;margin:0 0 3mm}.sheet h2{text-align:center;font-size:13pt;margin:0 0 4mm}.draft{text-align:center;color:#a00;font-weight:bold;margin-bottom:3mm}.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm 5mm;margin-bottom:4mm}.meta div{min-width:0}.sheet table{width:100%;border-collapse:collapse;table-layout:auto;font-size:9pt}.sheet th,.sheet td{border:1px solid #444;padding:2mm 1.4mm;text-align:left;vertical-align:top}.sheet th{background:#f2f2f2}.sheet tr{break-inside:avoid;page-break-inside:avoid}.sheet thead{display:table-header-group}.sheet .number{text-align:right;white-space:nowrap}.totals{text-align:right;margin-top:3mm}.note{margin-top:4mm;white-space:pre-wrap}.signatures{display:flex;justify-content:space-between;gap:4mm;flex-wrap:wrap;margin-top:10mm}.signatures span{min-width:28mm}.error{padding:30px;color:#a00}.loading{padding:30px}@media print{html,body{background:#fff}.toolbar,.help{display:none!important}.preview{padding:0;overflow:visible}.sheet{box-shadow:none;margin:0;padding:0!important;width:auto!important;min-height:0}.sheet th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.toolbar label[hidden]{display:none}
+.history-mark{text-align:center;font-weight:bold;margin-bottom:3mm}
+.sheet+.sheet{margin-top:12px}
+@media print{
+  .sheet{break-after:page}
+  .sheet:last-child{break-after:auto}
+  .sheet+.sheet{margin-top:0}
+}
+.toolbar[hidden]{display:none}
+#three-fields{position:static;box-shadow:none;z-index:auto}
+#three-address{width:min(360px,76vw)}
+.sheet.tri-page{
+  width:210mm;height:92mm;min-height:0;padding:8mm 12mm 4mm;
+  font-family:SimSun,"Songti SC",serif;font-size:10pt;color:#000;
+}
+.tri-page+.tri-page{margin-top:12px}
+.tri-page .tri-title{font-size:16pt;line-height:1.15;margin:0 0 2mm;overflow-wrap:anywhere}
+.tri-head{display:grid;grid-template-columns:42% 33% 25%;gap:0;line-height:1.25}
+.tri-head>div{overflow-wrap:anywhere;min-width:0;padding-right:1mm}
+.tri-legend{display:flex;justify-content:space-between;align-items:center;min-height:5mm;font-size:9pt}
+.tri-legend>span:last-child{margin-left:auto}
+.tri-page .tri-grid{table-layout:fixed;font-size:10pt}
+.tri-grid th,.tri-grid td{border:.25mm solid #000;background:#fff;color:#000;text-align:center;vertical-align:middle;padding:.55mm 1mm;line-height:1.15}
+.tri-grid th{height:7mm;font-weight:400}
+.tri-grid tbody td{height:5.1mm;font-size:8.8pt}
+.tri-grid td div,.tri-grid tfoot td{white-space:pre-wrap;overflow-wrap:anywhere}
+.tri-grid tfoot td{height:7mm}
+.tri-footer{margin-top:3.7mm;display:grid;grid-template-columns:72% 28%;align-items:end;gap:0;line-height:1.37}
+.tri-footer>div{min-width:0;overflow-wrap:anywhere}
+.tri-sign{padding-left:3mm}
+.tri-sign div{min-height:4.5mm}
+.tri-page-number{text-align:center;margin-top:1.4mm;font-size:9pt}
+@media print{
+  .sheet.tri-page{width:210mm!important;padding:8mm 12mm 4mm!important;height:92mm;min-height:0;margin:0;break-after:page}
+  .sheet.tri-page:last-child{break-after:auto}
+}
